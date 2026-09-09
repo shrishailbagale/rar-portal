@@ -379,7 +379,8 @@
 
 /* Card Style*/
 .card-header-ai{
-    background-color: rgb(238, 247, 255) !important;
+    background-color: rgb(247, 247, 247) !important;
+    border-bottom: 1px solid #cacaca !important;
 }
 .card-header-ai h5{  
     color: #2c3e50 !important;
