@@ -381,7 +381,8 @@
 .card-header-ai{
     background-color: rgb(238, 247, 255) !important;
 }
-.card-header-ai h5{    
+.card-header-ai h5{  
+    color: #2c3e50 !important;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
