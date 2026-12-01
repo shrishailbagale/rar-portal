@@ -406,6 +406,31 @@
     text-transform: uppercase; /* Gives it an official, dashboard look */
     font-size: 15px;
 }
+.report-table th {
+    background-color: #2c3e50 !important;
+    color: #ffffff !important;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 600;
+    padding: 12px 10px;
+}
+
+.report-table td {
+    vertical-align: middle;
+    padding: 10px;
+}
+
+.final-radio label {
+    margin-left: 5px;
+    font-weight: 600;
+    color: #198754;
+    cursor: pointer;
+}
+
+.final-radio input[type="radio"] {
+    cursor: pointer;
+    transform: scale(1.15);
+}
 
 /* Professional Modal Header */
 .pro-modal-header {
