@@ -151,25 +151,30 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.classList.add('high-contrast');
     }
 
-    // B. Password Show/Hide Toggle (Login.aspx)
-    const btnTogglePass = document.getElementById('btnTogglePass');
-    if (btnTogglePass) {
-        btnTogglePass.addEventListener('click', function () {
-            const inputGroup = this.closest('.input-group');
-            const passInput = inputGroup ? inputGroup.querySelector('input') : null;
-            const icon = document.getElementById('eyeIcon');
-            if (!passInput) return;
+    // B. Password Show/Hide Toggle (Works on Login & ResetPassword)
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('#btnTogglePass, .btn-toggle-pass');
+    if (!btn) return;
 
-            if (passInput.type === 'password') {
-                passInput.type = 'text';
-                if (icon) icon.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                passInput.type = 'password';
-                if (icon) icon.classList.replace('fa-eye-slash', 'fa-eye');
-            }
-        });
+    const inputGroup = btn.closest('.input-group');
+    const passInput = inputGroup ? inputGroup.querySelector('input[type="password"], input[type="text"]') : null;
+    const icon = btn.querySelector('i');
+    if (!passInput) return;
+
+    if (passInput.type === 'password') {
+        passInput.type = 'text';
+        if (icon) {
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        }
+    } else {
+        passInput.type = 'password';
+        if (icon) {
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
     }
-
+});
     // C. Loading Spinner for ASP.NET UpdatePanel & Full Postbacks
     if (typeof Sys !== "undefined" && Sys.WebForms && Sys.WebForms.PageRequestManager) {
         const prm = Sys.WebForms.PageRequestManager.getInstance();
