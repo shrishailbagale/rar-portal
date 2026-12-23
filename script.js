@@ -45,33 +45,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-
-// =========================================================
-// 3. Accessibility: Font Size & High Contrast (Public.master)
-// =========================================================
-const FONT_KEY = 'rar_font_scale';
-const CONTRAST_KEY = 'rar_high_contrast';
-let currentFontScale = 100;
-
-function applyFontSize(scale) {
-    currentFontScale = Math.min(120, Math.max(85, scale));
-    document.documentElement.style.fontSize = currentFontScale + '%';
-    localStorage.setItem(FONT_KEY, currentFontScale);
-}
-
-function changeFontSize(step) {
-    if (step === 0) {
-        applyFontSize(100);
-    } else {
-        applyFontSize(currentFontScale + (step * 5));
-    }
-}
-
-function toggleContrast() {
-    const isHighContrast = document.body.classList.toggle('high-contrast');
-    localStorage.setItem(CONTRAST_KEY, isHighContrast ? '1' : '0');
-}
-
 // =========================================================
 // 4. Disable/Enable CheckBox on Dropdown Yes/No
 // =========================================================
@@ -156,19 +129,6 @@ function closePopup() {
     if (overlay) overlay.style.display = "none";
     if (popup) popup.style.display = "none";
 }
-
-// =========================================================
-// 7. DOMContentLoaded Initialization (Runs on All Pages)
-// =========================================================
-document.addEventListener("DOMContentLoaded", function () {
-    // A. Restore Accessibility Preferences
-    const savedFont = parseInt(localStorage.getItem(FONT_KEY), 10);
-    if (!isNaN(savedFont)) {
-        applyFontSize(savedFont);
-    }
-    if (localStorage.getItem(CONTRAST_KEY) === '1') {
-        document.body.classList.add('high-contrast');
-    }
 
     // B. Password Show/Hide Toggle (Works on Login & ResetPassword)
 document.addEventListener('click', function (e) {
