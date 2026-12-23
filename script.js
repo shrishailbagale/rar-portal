@@ -26,17 +26,23 @@ function hideSpinner() {
     const spinner = document.getElementById("loadingSpinner");
     if (spinner) spinner.style.display = "none";
 }
-// Automatically show spinner during postbacks
-Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(function() {
-    showSpinner();
-});
-Sys.WebForms.PageRequestManager.getInstance().add_endRequest(function() {
-    hideSpinner();
-});
 
-// For normal full postbacks
-document.addEventListener("submit", function() {
-    showSpinner();
+// Automatically show spinner during postbacks (safe for pages without ScriptManager)
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof Sys !== "undefined" && Sys.WebForms && Sys.WebForms.PageRequestManager) {
+        var prm = Sys.WebForms.PageRequestManager.getInstance();
+        prm.add_beginRequest(function () {
+            showSpinner();
+        });
+        prm.add_endRequest(function () {
+            hideSpinner();
+        });
+    }
+
+    // For normal full postbacks
+    document.addEventListener("submit", function () {
+        showSpinner();
+    });
 });
 
 
