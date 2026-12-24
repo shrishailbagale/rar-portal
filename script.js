@@ -166,7 +166,7 @@ document.addEventListener('click', function (e) {
     document.querySelectorAll('select[id*="ddlSuggest"]').forEach(function (ddl) {
         toggleCheckboxes(ddl);
     });
-});
+
 
 // =========================================================
 // 8. Author Meta Tag
